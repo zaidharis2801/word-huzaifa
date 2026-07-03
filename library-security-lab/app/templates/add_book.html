@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Add Book — Library Security Lab{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+  <h1>Add Book</h1>
+
+  {% if error %}
+    <p class="notice error">{{ error }}</p>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('books.add_book') }}">
+    <label>
+      Title
+      <input type="text" name="title" required>
+    </label>
+    <label>
+      Author
+      <input type="text" name="author" required>
+    </label>
+    <label>
+      ISBN
+      <input type="text" name="isbn">
+    </label>
+    <label>
+      Notes
+      <textarea name="notes" rows="4"></textarea>
+    </label>
+    <button type="submit" class="btn">Save Book</button>
+  </form>
+</section>
+{% endblock %}

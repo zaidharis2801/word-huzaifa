@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Home — Library Security Lab{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Library Management System</h1>
+  <p class="lead">
+    A deliberately vulnerable web application for Computer System Security and
+    Penetration Testing coursework.
+  </p>
+
+  <div class="card-grid">
+    <article class="card">
+      <h2>For CSS Individual</h2>
+      <p>Design, analyze security flaws, implement fixes (bcrypt + parameterized queries).</p>
+    </article>
+    <article class="card">
+      <h2>For PNT Individual</h2>
+      <p>Run ZAP/Nmap scans and exploit SQL injection from your Kali VM.</p>
+    </article>
+    <article class="card">
+      <h2>Test Accounts</h2>
+      <ul>
+        <li><code>admin</code> / <code>admin123</code></li>
+        <li><code>student</code> / <code>student123</code></li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="actions">
+    {% if user %}
+      <a class="btn" href="{{ url_for('main.dashboard') }}">Go to Dashboard</a>
+    {% else %}
+      <a class="btn" href="{{ url_for('auth.login') }}">Login</a>
+      <a class="btn btn-secondary" href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

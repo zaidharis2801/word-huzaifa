@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Books — Library Security Lab{% endblock %}
+
+{% block content %}
+<section>
+  <div class="page-header">
+    <h1>Books</h1>
+    <a class="btn" href="{{ url_for('books.add_book') }}">Add Book</a>
+  </div>
+
+  <form class="search-form" method="get" action="{{ url_for('books.list_books') }}">
+    <input type="text" name="q" placeholder="Search by title, author, or ISBN" value="{{ query }}">
+    <button type="submit" class="btn">Search</button>
+  </form>
+
+  {% if search_mode %}
+    <p class="hint">
+      Showing results for:
+      {% if secure_mode %}
+        {{ query|e }}
+      {% else %}
+        {# VULNERABLE: intentional reflected XSS in vulnerable mode #}
+        {{ query|safe }}
+      {% endif %}
+    </p>
+  {% endif %}
+
+  {% if books %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Owner</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for book in books %}
+          <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.isbn or '—' }}</td>
+            <td>{{ book.owner_name or '—' }}</td>
+            <td>{{ book.notes or '—' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="notice">No books found.</p>
+  {% endif %}
+</section>
+{% endblock %}

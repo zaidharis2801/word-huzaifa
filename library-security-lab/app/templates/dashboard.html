@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Library Security Lab{% endblock %}
+
+{% block content %}
+<section>
+  <h1>Welcome, {{ username }}</h1>
+  <p>Role: <strong>{{ role }}</strong></p>
+
+  <div class="status-banner {% if secure_mode %}secure{% else %}vulnerable{% endif %}">
+    {% if secure_mode %}
+      SECURE MODE — parameterized queries and bcrypt are enabled.
+    {% else %}
+      VULNERABLE MODE — SQL injection and plaintext passwords are active (for pentesting).
+    {% endif %}
+  </div>
+
+  <div class="card-grid">
+    <article class="card">
+      <h2>Manage Books</h2>
+      <p>View, search, and add library records.</p>
+      <a class="btn" href="{{ url_for('books.list_books') }}">Open Books</a>
+    </article>
+    <article class="card">
+      <h2>Assignment Mapping</h2>
+      <ul>
+        <li>CSS Individual: analyze flaws, then enable <code>SECURE_MODE=true</code></li>
+        <li>PNT Individual: attack this app from Kali before enabling secure mode</li>
+      </ul>
+    </article>
+  </div>
+</section>
+{% endblock %}

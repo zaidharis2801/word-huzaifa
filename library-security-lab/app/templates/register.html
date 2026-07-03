@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Register — Library Security Lab{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+  <h1>Register</h1>
+
+  {% if error %}
+    <p class="notice error">{{ error }}</p>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('auth.register') }}">
+    <label>
+      Username
+      <input type="text" name="username" required autocomplete="username">
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" required autocomplete="new-password">
+    </label>
+    <button type="submit" class="btn">Create Account</button>
+  </form>
+</section>
+{% endblock %}
